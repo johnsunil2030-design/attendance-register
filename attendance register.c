@@ -12,6 +12,7 @@ int main()
     int totalDays = 0;
     int choice, i, duplicate;
     char status;
+    float percentage;
 
     do
     {
@@ -106,16 +107,29 @@ int main()
                     break;
                 }
 
-                printf("\nS.No. Roll No. Student Name Days Present\n");
-                printf("------------------------------------------\n");
+                printf("\nS.No. Roll No. Student Name Days Present Attendance %% Status\n");
+                printf("---------------------------------------------------------------\n");
 
                 for (i = 0; i < studentCount; i++)
                 {
-                    printf("%-7d %-9d %-21s %d\n",
-                           i + 1, roll[i], name[i], presentDays[i]);
+                    if (totalDays > 0)
+                        percentage = (float)presentDays[i] / totalDays * 100;
+                    else
+                        percentage = 0;
+
+                    printf("%-7d %-9d %-21s %-12d %6.2f%% ",
+                           i + 1, roll[i], name[i],
+                           presentDays[i], percentage);
+
+                    if (totalDays == 0)
+                        printf("Not Marked\n");
+                    else if (percentage < 75)
+                        printf("LOW ATTENDANCE!\n");
+                    else
+                        printf("Eligible\n");
                 }
 
-                printf("Total attendance days marked: %d\n", totalDays);
+                printf("\nTotal attendance days marked: %d\n", totalDays);
                 break;
 
             case 4:
